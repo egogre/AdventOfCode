@@ -1,24 +1,18 @@
 
 USE AdventOfCode2025
 
-DECLARE @Expected int = NULL;
+DECLARE @Expected int = 14;
 
 DECLARE @Ranges day5.Ranges;
 
 INSERT @Ranges
 SELECT *
-FROM day5.Ranges
-
-DECLARE @Values day5.[Values];
-
-INSERT @Values
-SELECT *
-FROM day5.[Values]
+FROM day5.test_ranges
 
 DECLARE @Result TABLE (Result int)
 
-INSERT @Result
-EXEC day5.Part2 @Ranges, @Values;
+--INSERT @Result
+EXEC day5.Part2 @Ranges
 
 SELECT
     @Expected AS Expected,

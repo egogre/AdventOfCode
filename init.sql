@@ -1238,11 +1238,28 @@ CREATE TABLE day5.test_ranges (
 
 INSERT day5.test_ranges
 VALUES
+    -- Does not have overlap
     (3, 5),
+    (7, 9),
+    -- Overlapping ranges with a one extending to the both sides
     (10, 14),
     (16, 20),
-    (12, 18)
-
+    (12, 18),
+    -- Overlapping ranges with a one extending to the right
+    (30, 50),
+    (30, 60),
+    -- Overlapping ranges with a one extending to the left
+    (80, 100),
+    (70, 100),
+    -- Overlapping ranges with a one extending to the both sides 2 times
+    (100, 110),
+    (110, 120),
+    (120, 130),
+    (130, 140),
+    -- One extends another both sides
+    (250, 260),
+    (210, 290),
+    (200, 300);
 
 DROP TABLE IF EXISTS day5.test_values
 
