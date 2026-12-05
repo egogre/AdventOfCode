@@ -1,8 +1,8 @@
 
-DECLARE @Input dayX.Input;
+DECLARE @Input [261].Input;
 
 INSERT @Input
 SELECT *
-FROM dayX.input
+FROM [261].input
 
-EXEC Part1 @Input
+EXEC [261].Part1 @Input

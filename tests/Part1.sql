@@ -1,18 +1,18 @@
 
-USE AdventOfCode2025
+USE AdventOfCode
 
-DECLARE @Expected int = NULL;
+DECLARE @Expected int = 186276;
 
-DECLARE @Input dayX.Input;
+DECLARE @Input [261].input;
 
 INSERT @Input
 SELECT *
-FROM dayX.test_input
+FROM [261].test_input
 
 DECLARE @Result TABLE (Result int)
 
 INSERT @Result
-EXEC dayX.Part1 @Input;
+EXEC [261].Part1 @Input;
 
 SELECT
     @Expected AS Expected,
