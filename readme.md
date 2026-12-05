@@ -7,6 +7,7 @@ Will see how it goes! 🎄🎁🧑‍💻
 | Day | Task | Solution | Stars |
 | - | - | - | - |
 | 1 | [Task](https://adventofcode.com/2026/day/1) |  | 🌟🌟 |
+| 2 | [Task](https://adventofcode.com/2026/day/1) |  | 🌟 |
 
 # Previous years
 

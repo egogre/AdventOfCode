@@ -1,0 +1,37 @@
+
+CREATE OR ALTER PROC [262].Part1
+	@Program varchar(max)
+AS
+	DECLARE @Length INT = LEN(@Program)
+
+	CREATE TABLE #Program (id INT PRIMARY KEY, waypoint CHAR(1) NOT NULL)
+
+	INSERT INTO #Program (id, waypoint)
+	SELECT [value], SUBSTRING(@Program, [value], 1)
+	FROM generate_series(1, @Length)
+
+	-- Since the starting point is always 'r',
+	-- we need to have it in order to calculate the distance of the first waypoint from the starting point.
+	INSERT INTO #Program (id, waypoint) VALUES (0, 'r')
+
+	DECLARE @SequenceEnd INT = (SELECT MAX(id) FROM [262].Waypoints)
+
+	SELECT
+		SUM(
+			CurrentPositionInTheSequence - PreviousPositionInTheSequence
+			+ IIF (
+				CurrentPositionInTheSequence <= PreviousPositionInTheSequence,
+				@SequenceEnd,
+				0
+			)
+		) AS Distance
+	FROM (
+		SELECT
+			w.id CurrentPositionInTheSequence,
+			LAG(w.id) OVER (ORDER BY p.id) PreviousPositionInTheSequence,
+			p.waypoint
+		FROM #Program AS p
+			JOIN [262].waypoints AS w ON p.waypoint = w.waypoint
+	) x
+	WHERE PreviousPositionInTheSequence IS NOT NULL
+GO
