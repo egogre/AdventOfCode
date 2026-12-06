@@ -1,6 +1,7 @@
 
-CREATE OR ALTER PROC [262].Part1
-	@Program varchar(max)
+CREATE OR ALTER PROC [262].GetDistance
+	@Program varchar(max),
+	@Distance int OUT
 AS
 	SET NOCOUNT ON
 
@@ -20,14 +21,14 @@ AS
 	DECLARE @SequenceLength INT = (SELECT MAX(id) FROM [262].Waypoints)
 
 	SELECT
-		SUM(
+		@Distance = SUM(
 			CurrentPositionInTheSequence - PreviousPositionInTheSequence
 			+ IIF (
 				CurrentPositionInTheSequence <= PreviousPositionInTheSequence,
 				@SequenceLength,
 				0
 			)
-		) AS Distance
+		)
 	FROM (
 		SELECT
 			w.id CurrentPositionInTheSequence,

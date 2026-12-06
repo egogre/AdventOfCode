@@ -13,7 +13,6 @@ VALUES
 OPEN TestCursor
 
 DECLARE @Program varchar(max), @Expected int, @Got int
-DECLARE @Result TABLE (Result int)
 
 WHILE 1=1
 BEGIN
@@ -23,12 +22,7 @@ BEGIN
 	IF @@FETCH_STATUS <> 0
 		BREAK
 
-	DELETE FROM @Result
-	
-	INSERT INTO @Result
-	EXEC [262].Part1 @Program
-
-	SET @Got = (SELECT * FROM @Result)
+	EXEC [262].GetDistance @Program, @Got OUT
 
 	IF @Got <> @Expected
 	BEGIN
