@@ -2,6 +2,8 @@
 CREATE OR ALTER PROC [262].Part1
 	@Program varchar(max)
 AS
+	SET NOCOUNT ON
+
 	DECLARE @Length INT = LEN(@Program)
 
 	CREATE TABLE #Program (id INT PRIMARY KEY, waypoint CHAR(1) NOT NULL)
@@ -14,14 +16,15 @@ AS
 	-- we need to have it in order to calculate the distance of the first waypoint from the starting point.
 	INSERT INTO #Program (id, waypoint) VALUES (0, 'r')
 
-	DECLARE @SequenceEnd INT = (SELECT MAX(id) FROM [262].Waypoints)
+	-- I am get Sequence Length dynamically just in case
+	DECLARE @SequenceLength INT = (SELECT MAX(id) FROM [262].Waypoints)
 
 	SELECT
 		SUM(
 			CurrentPositionInTheSequence - PreviousPositionInTheSequence
 			+ IIF (
 				CurrentPositionInTheSequence <= PreviousPositionInTheSequence,
-				@SequenceEnd,
+				@SequenceLength,
 				0
 			)
 		) AS Distance
@@ -33,5 +36,6 @@ AS
 		FROM #Program AS p
 			JOIN [262].waypoints AS w ON p.waypoint = w.waypoint
 	) x
+	-- First point gets it NULL, we don't need it to calculate the distance
 	WHERE PreviousPositionInTheSequence IS NOT NULL
 GO
